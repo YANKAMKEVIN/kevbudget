@@ -1,0 +1,34 @@
+{
+  "name": "kevbudget",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kevbudget — le budget du foyer, privé et hors-ligne : dépenses, budgets, abonnements, épargne, import bancaire CSV",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173 --strictPort",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "e2e": "node e2e/parcours.mjs",
+    "ci": "npm run typecheck && npm run lint && npm test && npm run build && npm run e2e"
+  },
+  "dependencies": {
+    "@fontsource-variable/fraunces": "^5.3.0",
+    "@fontsource-variable/inter": "^5.3.0",
+    "preact": "^10.29.8"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@preact/preset-vite": "^2.10.6",
+    "@types/node": "^22.20.7",
+    "eslint": "^10.16.0",
+    "fake-indexeddb": "^6.2.8",
+    "playwright": "^1.65.1",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vite": "^5.4.21",
+    "vitest": "^2.1.9"
+  }
+}

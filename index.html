@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f5efe4" />
+    <meta name="description" content="Kevbudget : le budget du foyer, privé et hors-ligne. Dépenses, budgets, abonnements, épargne et import de relevés bancaires." />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Kevbudget" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <title>Kevbudget · le budget du foyer</title>
+    <style>
+      /* Évite le flash blanc en mode sombre avant le chargement du CSS. */
+      @media (prefers-color-scheme: dark) { html { background: #0f1714; } }
+      html { background: #f5efe4; }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <noscript>Kevbudget a besoin de JavaScript pour fonctionner.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

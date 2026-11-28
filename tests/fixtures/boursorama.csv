@@ -1,0 +1,4 @@
+dateOp;dateVal;label;category;categoryParent;supplierFound;amount;comment;accountNum;accountLabel;accountbalance
+2026-11-24;2026-11-24;"CARTE 22/11/26 CARREFOUR MARKET CB*4521";"Alimentation";"Vie quotidienne";"carrefour";-54,32;;00012345;"BoursoBank";1520,10
+2026-11-23;2026-11-23;"PRLV SEPA NETFLIX.COM";"Abonnements";"Loisirs";"netflix";-13,49;;00012345;"BoursoBank";1574,42
+2026-11-20;2026-11-20;"VIR SEPA RECU /DE ATELIERS DUVAL /MOTIF SALAIRE NOVEMBRE";"Salaires";"Revenus";"";"2 650,00";;00012345;"BoursoBank";1587,91

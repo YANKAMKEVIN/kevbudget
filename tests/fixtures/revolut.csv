@@ -1,0 +1,4 @@
+Type,Product,Started Date,Completed Date,Description,Amount,Fee,Currency,State,Balance
+CARD_PAYMENT,Current,2026-11-20 12:31:04,2026-11-21 09:00:00,Uber Eats,-23.80,0.00,EUR,COMPLETED,812.20
+TOPUP,Current,2026-11-19 08:00:00,2026-11-19 08:00:01,Payment from Martin K,500.00,0.00,EUR,COMPLETED,836.00
+CARD_PAYMENT,Current,2026-11-18 18:02:44,2026-11-19 09:00:00,"Spotify, Stockholm",-17.99,0.00,EUR,COMPLETED,336.00

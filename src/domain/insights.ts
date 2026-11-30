@@ -1,21 +1,24 @@
 import { averageSpent, budgetLines, indexCategories, summarize, type MonthSummary } from './budget';
 import { addDays, diffDays, periodOf } from './dates';
 import { formatEuros, sum } from './money';
+import { expectedIncome } from './expected';
 import { matchesSubscription, monthlyCost, upcoming } from './subscriptions';
 import type { Cents, IsoDate, IsoMonth, State } from './types';
 
 export interface Forecast {
   /** Dépenses projetées en fin de période (positif). */
   projectedExpenses: Cents;
-  /** Solde net projeté (revenus déjà perçus − dépenses projetées). */
+  /** Solde net projeté (revenus perçus + rentrées régulières attendues − dépenses projetées). */
   projectedNet: Cents;
+  /** Rentrées régulières (salaires, allocations) pas encore arrivées dans la période. */
+  expectedIncome: Cents;
   /** Échéances d'abonnements restant à tomber dans la période. */
   scheduled: Cents;
   daysLeft: number;
 }
 
 /**
- * Projection de fin de mois : dépenses déjà faites + abonnements encore à prélever
+ * Projection de fin de mois : rentrées régulières attendues, dépenses déjà faites + abonnements encore à prélever
  * + rythme quotidien des dépenses variables (hors abonnements) sur les jours restants.
  */
 export function forecast(state: State, month: IsoMonth, on: IsoDate, s: MonthSummary = summarize(state, month)): Forecast {
@@ -33,7 +36,8 @@ export function forecast(state: State, month: IsoMonth, on: IsoDate, s: MonthSum
   const variable = Math.max(0, s.expenses - subSpent);
   const pace = daysDone > 0 ? variable / daysDone : 0;
   const projectedExpenses = Math.round(s.expenses + scheduled + pace * daysLeft);
-  return { projectedExpenses, projectedNet: s.income - projectedExpenses, scheduled, daysLeft };
+  const expected = sum(expectedIncome(state, month, clampedOn).map((e) => e.amount));
+  return { projectedExpenses, projectedNet: s.income + expected - projectedExpenses, scheduled, daysLeft, expectedIncome: expected };
 }
 
 export type Tone = 'good' | 'info' | 'warn' | 'bad';

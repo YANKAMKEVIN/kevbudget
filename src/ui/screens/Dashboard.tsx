@@ -50,7 +50,13 @@ export function Dashboard({ month, setMonth, go }: { month: IsoMonth; setMonth: 
         <div class="big num" data-testid="hero-amount">{formatEuros(isCurrent ? fc.projectedNet : s.net, { round: true, sign: true })}</div>
         <div class="sub">
           {isCurrent
-            ? `${fc.daysLeft} jour${fc.daysLeft > 1 ? 's' : ''} restant${fc.daysLeft > 1 ? 's' : ''} · ${fc.scheduled > 0 ? `${formatEuros(fc.scheduled, { round: true })} de prélèvements à venir` : 'aucun prélèvement prévu d’ici là'}`
+            ? [
+                `${fc.daysLeft} jour${fc.daysLeft > 1 ? 's' : ''} restant${fc.daysLeft > 1 ? 's' : ''}`,
+                fc.expectedIncome > 0 ? `${formatEuros(fc.expectedIncome, { round: true })} de rentrées attendues` : '',
+                fc.scheduled > 0 ? `${formatEuros(fc.scheduled, { round: true })} de prélèvements à venir` : '',
+              ]
+                .filter(Boolean)
+                .join(' · ')
             : `${s.count} opérations`}
         </div>
         <div class="stats">
